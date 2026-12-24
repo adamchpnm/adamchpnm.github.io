@@ -58,7 +58,7 @@ a {
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px 20px;  
   padding: 36px 0 56px;
 }
 
@@ -75,7 +75,7 @@ a {
 
 .placeholder {
   display: flex;
-  min-height: 190px;
+  min-height: 150px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -85,6 +85,20 @@ a {
   background: #fdfcf9;
   color: #85827b;
   font-size: 12px;
+}
+
+.project-tile,
+.more-tile {
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.project-tile:hover,
+.project-tile:focus-visible,
+.more-tile:hover,
+.more-tile:focus-visible {
+  border-color: #bbb8b0;
+  background: #fff;
+  outline: none;
 }
 
 .gear {
@@ -97,21 +111,81 @@ a {
   stroke-width: 1.5;
 }
 
-.useful-link {
+.football {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #85827b;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+.more-tile {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  border: 1px solid #e5e3de;
+  border-radius: 6px;
+  background: #fdfcf9;
+  color: #66645f;
+  font-size: 14px;
+}
+.site-footer {
+  padding: 0 0 28px;
+  text-align: center;
+}
+.site-footer a {
+  color: #66645f;
+  font-size: 12px;
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #111;
+}
+.project-directory {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 36px 0;
+}
+.project-directory > h1 {
+  margin: 0 0 28px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.directory-section {
+  padding: 20px 0;
+  border-top: 1px solid #e5e3de;
+  scroll-margin-top: 20px;
+}
+.directory-section h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.directory-project,
+.directory-placeholder {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid #e5e3de;
+  border-radius: 6px;
+  background: #fdfcf9;
+  color: #66645f;
+  font-size: 13px;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.useful-link:hover,
-.useful-link:focus-visible {
+.directory-project:hover,
+.directory-project:focus-visible {
   border-color: #bbb8b0;
   background: #fff;
+  color: #252525;
   outline: none;
-}
-
-.project-open {
-  color: #66645f;
-  font-size: 11px;
 }
 
 @media (max-width: 560px) {
@@ -126,6 +200,10 @@ a {
   }
 
   .placeholder {
-    min-height: 160px;
+    min-height: 150px;
+  }
+
+  .project-directory {
+    padding-top: 24px;
   }
 }
