@@ -73,7 +73,7 @@ a {
   font-weight: 550;
 }
 
-.placeholder {
+.project-tile {
   display: flex;
   min-height: 150px;
   flex-direction: column;
@@ -85,6 +85,10 @@ a {
   background: #fdfcf9;
   color: #85827b;
   font-size: 12px;
+}
+
+.placeholder {
+  color: #85827b;
 }
 
 .project-tile,

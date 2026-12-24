@@ -16,4 +16,4 @@ Open `index.html` in a browser. The site is plain HTML and CSS, so no build tool
 
 ## Add a project
 
-In `index.html`, duplicate the `<article class="project-card">` inside the `projects` section, then update the title, description, status, and artwork. Update the project count to match. For a live project, make its card link to the project and replace the "coming soon" label.
+In `index.html`, duplicate the `<article class="project-card">` inside the `projects` section, then update the title, description, status, and artwork. Link live project cards to their project URL, and point category links and "Show all" to the matching section in `project.html`.
