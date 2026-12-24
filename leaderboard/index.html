@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta name="description" content="Create a football tournament, track every result, and follow the leaderboard.">
+    <title>Football leaderboard — adamchpnm</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/">adamchpnm</a>
+        <a class="header-link" href="https://github.com/adamchpnm" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <div class="page-heading">
+          <div>
+            <a class="back-link" href="/">← Home</a>
+            <h1>Football leaderboard</h1>
+          </div>
+          <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <section id="setup-view" class="surface setup-view" aria-labelledby="setup-title">
+          <h2 id="setup-title">New tournament</h2>
+          <p class="section-intro">Set up your teams. Every team plays each other the same number of times.</p>
+          <form id="setup-form">
+            <div class="setup-options">
+              <label class="field compact-field" for="team-count">Number of teams
+                <input id="team-count" name="teamCount" type="number" min="2" max="20" value="4" required>
+              </label>
+              <label class="field compact-field" for="meetings">Times each pair plays
+                <input id="meetings" name="meetings" type="number" min="1" max="10" value="1" required>
+              </label>
+            </div>
+            <div id="team-fields" class="team-fields"></div>
+            <button class="button button-primary" type="submit">Create fixtures</button>
+          </form>
+        </section>
+
+        <section id="tournament-view" class="tournament-view" hidden>
+          <div class="tournament-toolbar">
+            <p id="tournament-summary" class="tournament-summary"></p>
+            <button id="new-tournament" class="button button-quiet" type="button">New tournament</button>
+          </div>
+
+          <nav class="tabs" aria-label="Tournament sections" role="tablist">
+            <button class="tab is-active" id="tab-matches" type="button" role="tab" aria-selected="true" aria-controls="panel-matches" data-tab="matches">Matches</button>
+            <button class="tab" id="tab-leaderboard" type="button" role="tab" aria-selected="false" aria-controls="panel-leaderboard" data-tab="leaderboard">Leaderboard</button>
+            <button class="tab" id="tab-teams" type="button" role="tab" aria-selected="false" aria-controls="panel-teams" data-tab="teams">Teams</button>
+          </nav>
+
+          <section id="panel-matches" class="tab-panel" role="tabpanel" aria-labelledby="tab-matches">
+            <div class="panel-toolbar">
+              <div class="filter-tabs" aria-label="Match status">
+                <button class="filter-button is-active" type="button" data-filter="upcoming" aria-pressed="true">Upcoming</button>
+                <button class="filter-button" type="button" data-filter="played" aria-pressed="false">Played</button>
+              </div>
+              <p id="match-progress" class="muted-text"></p>
+            </div>
+            <div id="fixture-list" class="fixture-list"></div>
+            <div class="finish-row">
+              <p id="finish-hint" class="muted-text"></p>
+              <button id="finish-tournament" class="button button-primary" type="button" disabled>Finish tournament</button>
+            </div>
+          </section>
+
+          <section id="panel-leaderboard" class="tab-panel" role="tabpanel" aria-labelledby="tab-leaderboard" hidden>
+            <div id="leaderboard-table" class="table-wrap"></div>
+          </section>
+
+          <section id="panel-teams" class="tab-panel" role="tabpanel" aria-labelledby="tab-teams" hidden>
+            <div id="team-list" class="team-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <dialog id="results-dialog" class="results-dialog" aria-labelledby="results-title">
+        <div class="dialog-heading">
+          <div>
+            <p class="dialog-kicker">TOURNAMENT COMPLETE</p>
+            <h2 id="results-title">Final results</h2>
+          </div>
+          <button id="close-results" class="close-button" type="button" aria-label="Close results">×</button>
+        </div>
+        <div id="winner-summary" class="winner-summary"></div>
+        <div id="final-table" class="table-wrap"></div>
+      </dialog>
+    </div>
+  </body>
+</html>
